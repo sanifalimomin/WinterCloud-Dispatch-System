@@ -1,0 +1,13 @@
+{
+  "displayName": "WinterCloudDispatchSystemNew",
+  "defaultLanguageCode": "en",
+  "timeZone": "UTC",
+  "description": "WCDS Virtual Assistant Agent",
+  "projectNumber": 790251769254,
+  "startFlow": "Default Start Flow",
+  "advancedSettings": {
+    "loggingSettings": {
+    
+    }
+  }
+}

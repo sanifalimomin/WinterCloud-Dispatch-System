@@ -1,0 +1,11 @@
+{
+  "name": "cc371196-f9c6-440f-a2cf-7c88811dae9e",
+  "displayName": "wcds-webhook",
+  "genericWebService": {
+    "uri": "https://dialogflow-webhook-dev-zuowd55zna-uc.a.run.app",
+    "webhookType": "STANDARD"
+  },
+  "timeout": {
+    "seconds": 15
+  }
+}

@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.3'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.wintersoft.wcds'
+version = '1.0.0-SNAPSHOT'
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    gcpLibrariesVersion = '26.1.4'
+    jacksonVersion      = '2.15.2'
+    junitVersion        = '5.9.3'
+    dialogflowCxVersion = '0.75.0'
+}
+
+dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+
+    // Google Cloud Libraries
+    implementation platform("com.google.cloud:libraries-bom:${gcpLibrariesVersion}")
+    implementation 'com.google.cloud:google-cloud-firestore'
+    implementation 'com.google.cloud:google-cloud-pubsub'
+    implementation "com.google.cloud:google-cloud-dialogflow-cx:${dialogflowCxVersion}"
+
+    // Google Cloud Functions (Functions Framework API)
+    implementation 'com.google.cloud.functions:functions-framework-api:2.0.0'
+
+    // Jackson (bundled in Spring Boot, but keep explicit for datatype)
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Executable JAR for Cloud Run
+bootJar {
+    archiveBaseName.set('wcds-api')
+    archiveVersion.set('1.0.0-SNAPSHOT')
+}
+
+// Fat JAR for Cloud Functions deployment (used by Terraform)
+// Spring Boot must NOT start up — Cloud Functions Framework handles the HTTP lifecycle
+shadowJar {
+    archiveBaseName.set('wcds-all')
+    archiveVersion.set('1.0.0-SNAPSHOT')
+
+    manifest {
+        attributes 'Main-Class': 'com.google.cloud.functions.invoker.runner.Invoker'
+    }
+
+    // Drop everything Spring Boot uses to auto-start
+    exclude 'org/springframework/boot/loader/**'
+    exclude 'META-INF/spring.factories'
+    exclude 'META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports'
+    exclude 'META-INF/spring-autoconfigure-metadata.properties'
+
+    mergeServiceFiles()
+}

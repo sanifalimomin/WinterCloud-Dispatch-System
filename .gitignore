@@ -1,0 +1,71 @@
+# Backend (Gradle)
+backend/.gradle/
+backend/build/
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# Frontend (Node.js)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.local
+frontend/package-lock.json
+
+# Infrastructure (Terraform)
+infrastructure/.terraform/
+infrastructure/.terraform.lock.hcl
+infrastructure/*.tfstate
+infrastructure/*.tfstate.*
+infrastructure/*.tfvars
+!infrastructure/*.tfvars.example
+infrastructure/*.json
+infrastructure/outputs.json
+infrastructure/tfplan
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env.yaml
+!*.env.yaml.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+token
+module3/test_module3/env
+
+# Secrets / credentials (never commit real values)
+docs/creds_*
+module3/users
+module4/.env.sh
+
+*.zip

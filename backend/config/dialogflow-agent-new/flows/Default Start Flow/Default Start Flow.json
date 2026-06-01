@@ -1,0 +1,78 @@
+{
+  "name": "00000000-0000-0000-0000-000000000000",
+  "displayName": "Default Start Flow",
+  "description": "A start flow created along with the agent",
+  "transitionRoutes": [ {
+    "intent": "Default Welcome Intent",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Hi! How are you doing?", "Hello! How can I help you?", "Good day! What can I do for you today?", "Greetings! How can I assist?" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "06a08592-74d4-4700-8b35-90f17f3b9a7d"
+  }, {
+    "intent": "NavigationHelp",
+    "triggerFulfillment": {
+      "webhook": "wcds-webhook",
+      "tag": "wcds-webhook"
+    },
+    "name": "45c40bd2-f94f-40d9-89a1-6e3931642c8d"
+  }, {
+    "intent": "ServiceLookup",
+    "triggerFulfillment": {
+      "webhook": "wcds-webhook",
+      "tag": "wcds-webhook"
+    },
+    "name": "route-service-lookup"
+  }, {
+    "intent": "BookingLookup",
+    "triggerFulfillment": {
+      "webhook": "wcds-webhook",
+      "tag": "wcds-webhook"
+    },
+    "name": "route-booking-lookup"
+  }, {
+    "intent": "SubmitConcern",
+    "triggerFulfillment": {
+      "webhook": "wcds-webhook",
+      "tag": "wcds-webhook"
+    },
+    "name": "route-submit-concern"
+  } ],
+  "eventHandlers": [ {
+    "event": "sys.no-match-default",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "I didn't get that. Can you say it again?", "I missed what you said. What was that?", "Sorry, could you say that again?", "Sorry, can you say that again?", "Can you say that again?", "Sorry, I didn't get that. Can you rephrase?", "Sorry, what was that?", "One more time?", "What was that?", "Say that one more time?", "I didn't get that. Can you repeat?", "I missed that, say that again?" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "920c12d0-184a-47f2-a474-818a5b12a455"
+  }, {
+    "event": "sys.no-input-default",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "I didn't get that. Can you say it again?", "I missed what you said. What was that?", "Sorry, could you say that again?", "Sorry, can you say that again?", "Can you say that again?", "Sorry, I didn't get that. Can you rephrase?", "Sorry, what was that?", "One more time?", "What was that?", "Say that one more time?", "I didn't get that. Can you repeat?", "I missed that, say that again?" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "7290535e-6069-4567-b7f7-f3dab3cfb5b1"
+  } ],
+  "nluSettings": {
+    "modelType": "MODEL_TYPE_ADVANCED",
+    "classificationThreshold": 0.30000001
+  },
+  "nluSettingsList": [ {
+    "modelType": "MODEL_TYPE_ADVANCED",
+    "classificationThreshold": 0.30000001,
+    "customConfigKey": "fd0b8f2a-29a9-4fbd-83fc-7264cc2f4e62",
+    "languageCode": "en"
+  } ]
+}

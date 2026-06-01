@@ -1,0 +1,338 @@
+swagger: "2.0"
+info:
+  title: WCDS Serverless API
+  version: "1.0.0"
+schemes:
+  - https
+produces:
+  - application/json
+paths:
+  /api/auth/register:
+    options:
+      operationId: authRegisterOptions
+      x-google-backend: { address: ${endpoint_urls["auth_register"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: authRegister
+      x-google-backend: { address: ${endpoint_urls["auth_register"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/auth/login:
+    options:
+      operationId: authLoginOptions
+      x-google-backend: { address: ${endpoint_urls["auth_login"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: authLogin
+      x-google-backend: { address: ${endpoint_urls["auth_login"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/auth/security_check:
+    options:
+      operationId: authSecurityCheckOptions
+      x-google-backend: { address: ${endpoint_urls["auth_security_check"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: authSecurityCheck
+      x-google-backend: { address: ${endpoint_urls["auth_security_check"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/auth/me:
+    options:
+      operationId: authMeOptions
+      x-google-backend: { address: ${endpoint_urls["auth_me"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: authMe
+      x-google-backend: { address: ${endpoint_urls["auth_me"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/auth/logout:
+    options:
+      operationId: authLogoutOptions
+      x-google-backend: { address: ${endpoint_urls["auth_logout"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: authLogout
+      x-google-backend: { address: ${endpoint_urls["auth_logout"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/users/{userId}:
+    parameters:
+      - in: path
+        name: userId
+        required: true
+        type: string
+    options:
+      operationId: usersOptions
+      x-google-backend: { address: ${endpoint_urls["users_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: usersGet
+      x-google-backend: { address: ${endpoint_urls["users_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    patch:
+      operationId: usersPatch
+      x-google-backend: { address: ${endpoint_urls["users_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services:
+    options:
+      operationId: servicesOptions
+      x-google-backend: { address: ${endpoint_urls["services_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: servicesGet
+      x-google-backend: { address: ${endpoint_urls["services_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    post:
+      operationId: servicesPost
+      x-google-backend: { address: ${endpoint_urls["services_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services/{code}:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: servicesCodeOptions
+      x-google-backend: { address: ${endpoint_urls["services_code_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: servicesCodeGet
+      x-google-backend: { address: ${endpoint_urls["services_code_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    patch:
+      operationId: servicesCodePatch
+      x-google-backend: { address: ${endpoint_urls["services_code_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    delete:
+      operationId: servicesCodeDelete
+      x-google-backend: { address: ${endpoint_urls["services_code_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services/{code}/owners:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: servicesOwnersOptions
+      x-google-backend: { address: ${endpoint_urls["services_owners_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: servicesOwnersPost
+      x-google-backend: { address: ${endpoint_urls["services_owners_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services/{code}/owners/{operatorId}:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+      - in: path
+        name: operatorId
+        required: true
+        type: string
+    options:
+      operationId: servicesOwnersOperatorOptions
+      x-google-backend: { address: ${endpoint_urls["services_owners_operator_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    delete:
+      operationId: servicesOwnersOperatorDelete
+      x-google-backend: { address: ${endpoint_urls["services_owners_operator_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services/{code}/discount-codes:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: servicesDiscountCodesOptions
+      x-google-backend: { address: ${endpoint_urls["services_discount_codes_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: servicesDiscountCodesPost
+      x-google-backend: { address: ${endpoint_urls["services_discount_codes_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    get:
+      operationId: servicesDiscountCodesGet
+      x-google-backend: { address: ${endpoint_urls["services_discount_codes_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/services/{code}/discount-codes/{dcCode}:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+      - in: path
+        name: dcCode
+        required: true
+        type: string
+    options:
+      operationId: servicesDiscountCodesDcOptions
+      x-google-backend: { address: ${endpoint_urls["services_discount_codes_dc_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    delete:
+      operationId: servicesDiscountCodesDcDelete
+      x-google-backend: { address: ${endpoint_urls["services_discount_codes_dc_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/bookings:
+    options:
+      operationId: bookingsOptions
+      x-google-backend: { address: ${endpoint_urls["bookings_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: bookingsPost
+      x-google-backend: { address: ${endpoint_urls["bookings_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    get:
+      operationId: bookingsGet
+      x-google-backend: { address: ${endpoint_urls["bookings_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/bookings/{code}:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: bookingsCodeOptions
+      x-google-backend: { address: ${endpoint_urls["bookings_code_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: bookingsCodeGet
+      x-google-backend: { address: ${endpoint_urls["bookings_code_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    delete:
+      operationId: bookingsCodeDelete
+      x-google-backend: { address: ${endpoint_urls["bookings_code_delete"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/bookings/{code}/accept:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: bookingsAcceptOptions
+      x-google-backend: { address: ${endpoint_urls["bookings_accept_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    patch:
+      operationId: bookingsAcceptPatch
+      x-google-backend: { address: ${endpoint_urls["bookings_accept_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/bookings/{code}/reject:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: bookingsRejectOptions
+      x-google-backend: { address: ${endpoint_urls["bookings_reject_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    patch:
+      operationId: bookingsRejectPatch
+      x-google-backend: { address: ${endpoint_urls["bookings_reject_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/bookings/{code}/status:
+    parameters:
+      - in: path
+        name: code
+        required: true
+        type: string
+    options:
+      operationId: bookingsStatusOptions
+      x-google-backend: { address: ${endpoint_urls["bookings_status_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    patch:
+      operationId: bookingsStatusPatch
+      x-google-backend: { address: ${endpoint_urls["bookings_status_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/feedback:
+    options:
+      operationId: feedbackOptions
+      x-google-backend: { address: ${endpoint_urls["feedback_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: feedbackPost
+      x-google-backend: { address: ${endpoint_urls["feedback_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+    get:
+      operationId: feedbackGet
+      x-google-backend: { address: ${endpoint_urls["feedback_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/stats:
+    options:
+      operationId: statsOptions
+      x-google-backend: { address: ${endpoint_urls["stats_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: statsGet
+      x-google-backend: { address: ${endpoint_urls["stats_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/discount-codes/validate:
+    options:
+      operationId: discountCodesValidateOptions
+      x-google-backend: { address: ${endpoint_urls["discount_codes_validate_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: discountCodesValidatePost
+      x-google-backend: { address: ${endpoint_urls["discount_codes_validate_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/notifications:
+    options:
+      operationId: notificationsOptions
+      x-google-backend: { address: ${endpoint_urls["notifications_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: notificationsGet
+      x-google-backend: { address: ${endpoint_urls["notifications_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/notifications/{id}/read:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        type: string
+    options:
+      operationId: notificationsReadOptions
+      x-google-backend: { address: ${endpoint_urls["notifications_read_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    patch:
+      operationId: notificationsReadPatch
+      x-google-backend: { address: ${endpoint_urls["notifications_read_patch"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/create-issue-ticket:
+    options:
+      operationId: createIssueTicketOptions
+      x-google-backend: { address: ${endpoint_urls["create_issue_ticket_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: createIssueTicketPost
+      x-google-backend: { address: ${endpoint_urls["create_issue_ticket_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/issue-tickets:
+    options:
+      operationId: issueTicketsOptions
+      x-google-backend: { address: ${endpoint_urls["issue_tickets_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    get:
+      operationId: issueTicketsGet
+      x-google-backend: { address: ${endpoint_urls["issue_tickets_get"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/send-message:
+    options:
+      operationId: sendMessageOptions
+      x-google-backend: { address: ${endpoint_urls["send_message_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: sendMessagePost
+      x-google-backend: { address: ${endpoint_urls["send_message_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }
+  /api/chatbot/message:
+    options:
+      operationId: chatbotMessageOptions
+      x-google-backend: { address: ${endpoint_urls["chatbot_message_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "204": { description: No Content } }
+    post:
+      operationId: chatbotMessagePost
+      x-google-backend: { address: ${endpoint_urls["chatbot_message_post"]}, path_translation: APPEND_PATH_TO_ADDRESS }
+      responses: { "200": { description: OK } }

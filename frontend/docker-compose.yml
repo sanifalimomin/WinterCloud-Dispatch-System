@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  wcds-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Set in shell or a .env file next to this compose file: VITE_API_BASE_URL=https://...
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    image: us-central1-docker.pkg.dev/steady-method-435901-n0/wcds-frontend-dev/wcds-frontend:dev
+    ports:
+      - "80:80"
+    container_name: wcds-frontend-dev

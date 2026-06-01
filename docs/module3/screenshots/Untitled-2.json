@@ -1,0 +1,16 @@
+{
+    "issue_tickets": [
+        {
+            "issue_ticket_id": "816e03e2-868a-45c5-ad47-e0ffe1144f9e",
+            "title": "Worker has not arrived",
+            "booking_reference_code": "BK-2026-001",
+            "status": "open"
+        },
+        {
+            "issue_ticket_id": "6a75b013-df52-410d-b09f-0ba081afbbca",
+            "title": "Worker has not arrived",
+            "booking_reference_code": "BK-2026-001",
+            "status": "open"
+        }
+    ]
+}

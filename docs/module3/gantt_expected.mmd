@@ -1,0 +1,38 @@
+gantt
+    title Expected Timeline — Sprint 3
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+
+    section Module 1.5
+    (Module 1.5) DynamoDB schema (bookings, services, workers)  :m15i1, 2026-03-01, 3d
+    (Module 1.5) Service CRUD Lambda                            :m15f1, 2026-03-03, 4d
+    (Module 1.5) Booking creation Lambda                        :m15f2, 2026-03-06, 4d
+    (Module 1.5) Worker scheduling + assignment Lambda          :m15f3, 2026-03-10, 5d
+    (Module 1.5) Task status Lambda (in_progress, completed)    :m15f4, 2026-03-14, 3d
+    (Module 1.5) Internal booking lookup API                    :m15f5, 2026-03-17, 3d
+    (Module 1.5) Testing                                        :m15t1, 2026-03-20, 2d
+
+    section Module 4
+    (Module 4) SNS topic + SQS queues setup                     :m4i1, 2026-03-01, 2d
+    (Module 4) fn-notification-trigger Lambda                   :m4f1, 2026-03-03, 4d
+    (Module 4) fn-email-sender + SES templates                  :m4f2, 2026-03-07, 4d
+    (Module 4) fn-notification-backend + DynamoDB               :m4f3, 2026-03-11, 4d
+    (Module 4) WebSocket Lambdas (connect/disconnect)           :m4f4, 2026-03-13, 4d
+    (Module 4) fn-get-notifications API                         :m4f5, 2026-03-17, 3d
+    (Module 4) Testing                                          :m4t1, 2026-03-20, 2d
+
+    section Module 5
+    (Module 5) Feedback form + Firestore storage                :m5f1, 2026-03-01, 4d
+    (Module 5) Sentiment analysis API integration               :m5f2, 2026-03-05, 5d
+    (Module 5) LookerStudio dashboard setup                     :m5f3, 2026-03-10, 5d
+    (Module 5) Feedback visualization frontend                  :m5f4, 2026-03-15, 5d
+    (Module 5) Testing                                          :m5t1, 2026-03-20, 2d
+
+    section Module 6
+    (Module 6) React app scaffold + routing                     :m6f1, 2026-03-08, 4d
+    (Module 6) Service & booking pages                          :m6f2, 2026-03-12, 5d
+    (Module 6) Worker dashboard + task management               :m6f3, 2026-03-17, 4d
+    (Module 6) Notifications + WebSocket frontend               :m6f4, 2026-03-19, 5d
+    (Module 6) Cloud Run / Fargate deployment                   :m6d1, 2026-03-23, 4d
+    (Module 6) CloudFormation / Deployment Manager              :m6d2, 2026-03-25, 4d
+    (Module 6) End-to-end testing                               :m6t1, 2026-03-28, 3d

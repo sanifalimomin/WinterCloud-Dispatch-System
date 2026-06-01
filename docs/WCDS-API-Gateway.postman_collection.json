@@ -1,0 +1,309 @@
+{
+  "info": {
+    "_postman_id": "2d0776be-95dc-4e15-9fd6-b2f3a5f4d2f1",
+    "name": "WCDS API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for all WCDS API Gateway endpoints."
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "https://YOUR_GATEWAY_HOSTNAME" },
+    { "key": "sessionCookie", "value": "wcds_session=YOUR_SESSION_ID" },
+    { "key": "userId", "value": "USER_ID" },
+    { "key": "serviceCode", "value": "SVC_CODE" },
+    { "key": "operatorId", "value": "OPERATOR_ID" },
+    { "key": "discountCode", "value": "WELCOME10" },
+    { "key": "bookingCode", "value": "BK_CODE" },
+    { "key": "notificationId", "value": "NOTIFICATION_ID" },
+    { "key": "ticketId", "value": "TICKET_ID" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123!\",\n  \"role\": \"CLIENT\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Security Check",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"security_answers\": {\n    \"q1\": \"answer1\",\n    \"q2\": \"answer2\"\n  }\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/security_check"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }],
+            "url": "{{gatewayUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }],
+            "url": "{{gatewayUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }],
+            "url": "{{gatewayUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated User Name\"\n}" },
+            "url": "{{gatewayUrl}}/api/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        { "name": "List Services", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/services" } },
+        { "name": "List Services by Status", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/services?status=active" } },
+        {
+          "name": "Create Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"General Cleaning\",\n  \"description\": \"Weekly house cleaning\",\n  \"hourly_rate\": 30\n}" },
+            "url": "{{gatewayUrl}}/api/services"
+          }
+        },
+        { "name": "Get Service", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/services/{{serviceCode}}" } },
+        {
+          "name": "Update Service",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"hourly_rate\": 35\n}" },
+            "url": "{{gatewayUrl}}/api/services/{{serviceCode}}"
+          }
+        },
+        { "name": "Delete Service", "request": { "method": "DELETE", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/services/{{serviceCode}}" } },
+        {
+          "name": "Add Service Owner",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"operator_id\": \"{{operatorId}}\"\n}" },
+            "url": "{{gatewayUrl}}/api/services/{{serviceCode}}/owners"
+          }
+        },
+        { "name": "Remove Service Owner", "request": { "method": "DELETE", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/services/{{serviceCode}}/owners/{{operatorId}}" } },
+        {
+          "name": "Create Service Discount Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"{{discountCode}}\",\n  \"discount_percent\": 10,\n  \"max_uses\": 100,\n  \"expires_at\": \"2030-01-01T00:00:00Z\"\n}" },
+            "url": "{{gatewayUrl}}/api/services/{{serviceCode}}/discount-codes"
+          }
+        },
+        { "name": "List Service Discount Codes", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/services/{{serviceCode}}/discount-codes" } },
+        { "name": "Deactivate Service Discount Code", "request": { "method": "DELETE", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/services/{{serviceCode}}/discount-codes/{{discountCode}}" } }
+      ]
+    },
+    {
+      "name": "Discount Codes",
+      "item": [
+        {
+          "name": "Validate Discount Code",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"{{discountCode}}\",\n  \"service_access_code\": \"{{serviceCode}}\"\n}" },
+            "url": "{{gatewayUrl}}/api/discount-codes/validate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"service_access_code\": \"{{serviceCode}}\",\n  \"date\": \"2026-04-01\",\n  \"time\": \"10:00\"\n}" },
+            "url": "{{gatewayUrl}}/api/bookings"
+          }
+        },
+        { "name": "List Bookings", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/bookings" } },
+        { "name": "List Bookings by Filter", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/bookings?status=PENDING&date=2026-04-01" } },
+        { "name": "Get Booking", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/bookings/{{bookingCode}}" } },
+        { "name": "Delete Booking", "request": { "method": "DELETE", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/bookings/{{bookingCode}}" } },
+        {
+          "name": "Accept Booking",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Accepted and scheduled.\"\n}" },
+            "url": "{{gatewayUrl}}/api/bookings/{{bookingCode}}/accept"
+          }
+        },
+        {
+          "name": "Reject Booking",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Time slot unavailable.\"\n}" },
+            "url": "{{gatewayUrl}}/api/bookings/{{bookingCode}}/reject"
+          }
+        },
+        {
+          "name": "Update Booking Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"COMPLETED\",\n  \"notes\": \"Completed successfully\",\n  \"completion_time\": \"2026-04-01T11:00:00Z\"\n}" },
+            "url": "{{gatewayUrl}}/api/bookings/{{bookingCode}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"booking_reference_code\": \"{{bookingCode}}\",\n  \"rating\": 5,\n  \"comment\": \"Great service!\"\n}" },
+            "url": "{{gatewayUrl}}/api/feedback"
+          }
+        },
+        { "name": "List Feedback", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/feedback" } },
+        { "name": "List Feedback by Service", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/feedback?service_access_code={{serviceCode}}" } }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        { "name": "Get Notifications", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/notifications" } },
+        { "name": "Mark Notification Read", "request": { "method": "PATCH", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/notifications/{{notificationId}}/read" } }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Create Issue Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Service issue\",\n  \"message\": \"Need assistance with a booking.\"\n}" },
+            "url": "{{gatewayUrl}}/api/create-issue-ticket"
+          }
+        },
+        { "name": "Get Issue Tickets", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/issue-tickets" } },
+        { "name": "Get Issue Ticket by ID", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/issue-tickets?id={{ticketId}}" } },
+        { "name": "Get Issue Tickets by User ID", "request": { "method": "GET", "header": [{ "key": "Cookie", "value": "{{sessionCookie}}" }], "url": "{{gatewayUrl}}/api/issue-tickets?user_id={{userId}}" } },
+        {
+          "name": "Send Issue Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"ticket_id\": \"{{ticketId}}\",\n  \"message\": \"Any update on this issue?\"\n}" },
+            "url": "{{gatewayUrl}}/api/send-message"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chatbot",
+      "item": [
+        {
+          "name": "Send Chatbot Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Cookie", "value": "{{sessionCookie}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"I need help with my booking\"\n}" },
+            "url": "{{gatewayUrl}}/api/chatbot/message"
+          }
+        }
+      ]
+    }
+  ]
+}
