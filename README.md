@@ -17,24 +17,24 @@ WCDS supports the operational lifecycle for winter services:
 
 The system is split across two cloud providers:
 
-- **AWS** — authentication (Cognito/Lambda), notifications (Lambda/SNS/SQS/SES), and analytics (Lambda/Comprehend/DynamoDB)
-- **GCP** — API gateway routing, serverless Java backend (Cloud Functions 2nd gen), Firestore, Pub/Sub, and Dialogflow CX chatbot runtime
-- **React SPA** — consumes a single `/api` surface through the GCP gateway
+- **AWS** - authentication (Cognito/Lambda), notifications (Lambda/SNS/SQS/SES), and analytics (Lambda/Comprehend/DynamoDB)
+- **GCP** - API gateway routing, serverless Java backend (Cloud Functions 2nd gen), Firestore, Pub/Sub, and Dialogflow CX chatbot runtime
+- **React SPA** - consumes a single `/api` surface through the GCP gateway
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     U[User Browser] --> FE[React SPA]
-    FE --> GW[GCP API Gateway /api/*]
-    GW --> BE[GCP Cloud Functions 2nd gen - Java]
+    FE --> GW["GCP API Gateway /api/*"]
+    GW --> BE["GCP Cloud Functions 2nd gen"]
 
     BE --> FS[(Firestore)]
-    BE --> AUTH[AWS Auth API - Cognito/Lambda]
-    BE --> NOTIF[AWS Notifications API - Lambda/SNS/SQS/SES]
-    BE --> AN[AWS Analytics API - Lambda/Comprehend/DynamoDB]
+    BE --> AUTH["AWS Auth API"]
+    BE --> NOTIF["AWS Notifications API"]
+    BE --> AN["AWS Analytics API"]
     BE --> DF[Dialogflow CX]
-    BE --> PS[Pub/Sub Issue Pipelines]
+    BE --> PS["Pub/Sub Pipelines"]
 ```
 
 ## Module Status
@@ -56,23 +56,24 @@ wcds/
   frontend/                    # React 18 + TypeScript + Vite SPA
   infrastructure/              # Terraform root + cloud modules + packaged function artifacts
     functions/
-      analytics/               # AWS Lambda — feedback, statistics, login-stats
-      auth/                    # AWS Lambda — register, login, security-check
-      issues/                  # GCP Cloud Functions — issue tickets & messaging (Pub/Sub)
-      notifications/           # AWS Lambda — notification save, trigger, email, read
+      analytics/               # AWS Lambda - feedback, statistics, login-stats
+      auth/                    # AWS Lambda - register, login, security-check
+      issues/                  # GCP Cloud Functions - issue tickets & messaging (Pub/Sub)
+      notifications/           # AWS Lambda - notification save, trigger, email, read
     modules/
       aws/                     # Terraform modules: auth, notifications, analytics
       gcp/                     # Terraform modules: API gateway, Cloud Functions, Firestore, Cloud Run, Pub/Sub, Dialogflow
   docs/                        # Architecture diagrams, API collections, module design & test docs
-    module3/                   # Issue Tickets — design, test plan, screenshots
-    module4/                   # Notifications — design, test plan, env example
-    module5/                   # Analytics — design
+    module3/                   # Issue Tickets - design, test plan, screenshots
+    module4/                   # Notifications - design, test plan, env example
+    module5/                   # Analytics - design
   deploy.sh                    # End-to-end deployment helper
 ```
 
 ## Technology Stack
 
 ### Frontend
+
 - React 18 + TypeScript + Vite
 - React Router v6
 - Material UI (MUI)
@@ -80,13 +81,15 @@ wcds/
 - Docker + Nginx for production container
 
 ### Backend
-- Java 17/21 (Gradle) — GCP Cloud Functions 2nd gen entry points
-- Firestore — sessions, services, bookings, tickets
+
+- Java 17/21 (Gradle) - GCP Cloud Functions 2nd gen entry points
+- Firestore - sessions, services, bookings, tickets
 - Dialogflow CX webhook + chatbot proxy
 - HTTP proxying to AWS module APIs with shared service API key
 
 ### Infrastructure / IaC
-- Terraform — multi-provider root module
+
+- Terraform - multi-provider root module
 - GCP modules: API Gateway, Cloud Functions, Firestore, Pub/Sub, Cloud Run, Artifact Registry
 - AWS modules: Cognito, Lambda, API Gateway, DynamoDB, SNS, SQS, SES, Comprehend
 
@@ -101,7 +104,7 @@ wcds/
 
 ### Prerequisites
 
-- Java 17+, Node.js 18+, Terraform ≥ 1.5, Docker, `gcloud` CLI
+- Java 17+, Node.js 18+, Terraform >= 1.5, Docker, `gcloud` CLI
 - AWS CLI profile configured for the Terraform AWS provider
 - GCP credentials JSON path set in `infrastructure/terraform.tfvars`
 
@@ -186,19 +189,19 @@ terraform validate
 
 - Architecture diagrams: `docs/`
 - API collection (Postman): `docs/WCDS-API-Gateway.postman_collection.json`
-- Module 3 — Issue Tickets design & test plan: `docs/module3/`
-- Module 4 — Notifications design & test plan: `docs/module4/`
-- Module 5 — Analytics design: `docs/module5/design.md`
+- Module 3 - Issue Tickets design & test plan: `docs/module3/`
+- Module 4 - Notifications design & test plan: `docs/module4/`
+- Module 5 - Analytics design: `docs/module5/design.md`
 - Backend notes: `backend/README.md`
 - Frontend notes: `frontend/README.md`
 
 ## Security Notes
 
-- The frontend calls **only** the GCP `/api` gateway — it never calls AWS module APIs directly.
+- The frontend calls **only** the GCP `/api` gateway - it never calls AWS module APIs directly.
 - The shared `x-api-key` is server-to-server only and must never be exposed to browser clients.
 - All secrets (API keys, service account JSON, Terraform vars) are excluded from this repository via `.gitignore`.
 - For Terraform state drift, use `terraform import` or `terraform state rm` before applying.
 
 ## License
 
-Copyright © 2024 WinterSoft Technologies
+Copyright (c) 2024 WinterSoft Technologies
